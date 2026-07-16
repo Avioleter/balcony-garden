@@ -1,0 +1,52 @@
+# ============================================
+# 阳台植物养护日志系统 — 应用配置
+# ============================================
+# 使用 YAML 格式（.yml），比 .properties 更清晰
+# ⚠️ 注意：创建此文件后，可以删掉 application.properties
+# ============================================
+
+# ---------- 服务器端口 ----------
+# Spring Boot 默认端口就是 8080，不写也行
+server:
+  port: 8080
+
+# ---------- Spring 核心配置 ----------
+spring:
+  # ===== 数据库连接 =====
+  datasource:
+    # JDBC URL 格式：jdbc:mysql://主机:端口/数据库名?参数1&参数2
+    # ⚠️ 请把 your_password 改成你实际的 MySQL 密码
+    url: jdbc:mysql://localhost:3306/plant_care_db?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: 138+.asd    # ← 改成你自己的 MySQL 密码
+    # MySQL 8.x 驱动类
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ===== JPA 配置 =====
+  jpa:
+    hibernate:
+      # ddl-auto 策略：
+      # - update：启动时自动更新表结构（开发阶段推荐）
+      #            新增 Entity 自动建表，新增字段自动加列
+      #            已有的数据不会丢失
+      # - create-drop：每次启动重建表（测试用，数据会丢）
+      # - validate：只验证不修改（生产环境用）
+      # - none：什么都不做
+      ddl-auto: update
+    # 控制台打印 SQL 语句（调试用，能看到 JPA 实际执行了什么 SQL）
+    show-sql: true
+    properties:
+      hibernate:
+        # 打印的 SQL 自动换行缩进（否则是一长条，看不清）
+        format_sql: true
+        # 告诉 Hibernate 用 MySQL 的 SQL 方言（不同数据库 SQL 语法有差异）
+        # TODO: 你需要写的值是 org.hibernate.dialect.MySQLDialect
+        # 提示：Spring Boot 4.x 的 MySQLDialect 全路径和 3.x 一样
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # ===== Jackson JSON 配置 =====
+  jackson:
+    # 日期格式化：返回给前端的日期字符串格式
+    date-format: yyyy-MM-dd HH:mm:ss
+    # 时区
+    time-zone: Asia/Shanghai
